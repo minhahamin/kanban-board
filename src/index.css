@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3f4ef;
+  --surface: #ffffff;
+  --column: #e9ece4;
+  --line: #dadfd3;
+  --fg: #1d2420;
+  --muted: #667068;
+  --accent: #5a8565;
+  --accent-strong: #44684e;
+  --accent-soft: #e0ece3;
+  --on-accent: #ffffff;
+  --danger: #b4483f;
+  --warn: #9a6a14;
+  --label-sage: #6f9a7a;
+  --label-sky: #5b8fb5;
+  --label-amber: #cf9a2e;
+  --label-rose: #c9615a;
+  --label-violet: #8a74b8;
+  --label-slate: #848c86;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111512;
+  --surface: #1c221e;
+  --column: #171c18;
+  --line: #2b352d;
+  --fg: #e5eae4;
+  --muted: #8d988f;
+  --accent: #86b693;
+  --accent-strong: #a3cbae;
+  --accent-soft: #223329;
+  --on-accent: #0f1a13;
+  --danger: #e08a82;
+  --warn: #e0b45c;
+  --label-sage: #7fae8b;
+  --label-sky: #74a6cc;
+  --label-amber: #dcae4a;
+  --label-rose: #d97d76;
+  --label-violet: #a08ccc;
+  --label-slate: #8f9992;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-column: var(--column);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-label-sage: var(--label-sage);
+  --color-label-sky: var(--label-sky);
+  --color-label-amber: var(--label-amber);
+  --color-label-rose: var(--label-rose);
+  --color-label-violet: var(--label-violet);
+  --color-label-slate: var(--label-slate);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+dialog::backdrop {
+  background: rgb(10 14 11 / 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
